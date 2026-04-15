@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Your Attendance History</h2>
+<p><a href="/student/home">Back to Student Home</a></p>
+
+<table border="1">
+    <tr>
+        <th>Total Marked</th>
+        <th>Present</th>
+        <th>Attendance %</th>
+    </tr>
+    <tr>
+        <td th:text="${totalMarked}"></td>
+        <td th:text="${presentCount}"></td>
+        <td th:text="${#numbers.formatDecimal(percentage, 1, 2)}"></td>
+    </tr>
+</table>
+
+<h3>Record Details</h3>
+<table border="1">
+    <tr>
+        <th>Date</th>
+        <th>Subject</th>
+        <th>Present</th>
+    </tr>
+    <tr th:each="a : ${history}">
+        <td th:text="${a.date}"></td>
+        <td th:text="${a.subject}"></td>
+        <td th:text="${a.present}"></td>
+    </tr>
+</table>
+
+</body>
+</html>

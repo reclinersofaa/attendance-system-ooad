@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Error</title>
+</head>
+<body>
+<h1 th:text="|${status} ${error}|">Error</h1>
+<p th:text="${message}">Something went wrong.</p>
+<p><strong>Timestamp:</strong> <span th:text="${timestamp}"></span></p>
+<p><strong>Path:</strong> <span th:text="${path}"></span></p>
+</body>
+</html>

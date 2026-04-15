@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Attendance System</title>
+</head>
+<body>
+<h1>Student Attendance &amp; Leave Management</h1>
+<ul>
+    <li><a href="/login">Login</a></li>
+    <li><a href="/register">Register</a></li>
+</ul>
+<p th:if="${devProfile}">
+    <small>H2 console: <a href="/h2-console">/h2-console</a> - JDBC URL <code>jdbc:h2:mem:attendance_db</code>, user <code>sa</code>, password empty.</small>
+</p>
+</body>
+</html>
+

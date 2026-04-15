@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Faculty Dashboard</h2>
+<ul>
+    <li><a href="/faculty/leaves">Review Leave Applications</a></li>
+    <li><a href="/faculty/attendance">Mark Attendance</a></li>
+</ul>
+
+<form th:action="@{/logout}" method="post">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+    <button type="submit">Logout</button>
+</form>
+
+</body>
+</html>

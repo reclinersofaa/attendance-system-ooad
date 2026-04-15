@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Attendance Reports</h2>
+<p><a href="/admin/home">Back to Admin Home</a></p>
+
+<form th:action="@{/logout}" method="post">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+    <button type="submit">Logout</button>
+</form>
+
+<table border="1">
+    <tr>
+        <th>Student</th>
+        <th>Total Marked</th>
+        <th>Present</th>
+        <th>Attendance %</th>
+    </tr>
+    <tr th:each="r : ${attendanceSummaries}">
+        <td th:text="${r.student.name}"></td>
+        <td th:text="${r.totalMarked}"></td>
+        <td th:text="${r.presentCount}"></td>
+        <td th:text="${#numbers.formatDecimal(r.percentage, 1, 2)}"></td>
+    </tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Mark Daily Attendance</h2>
+<p><a href="/faculty/home">Back to Faculty Home</a></p>
+
+<form th:action="@{/logout}" method="post">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+    <button type="submit">Logout</button>
+</form>
+
+<form th:action="@{/faculty/attendance/mark}" th:object="${attendanceForm}" method="post">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+    Student:
+    <select th:field="*{studentId}">
+        <option value="">Select student</option>
+        <option th:each="s : ${students}" th:value="${s.id}" th:text="${s.name + ' (' + s.username + ')'}"></option>
+    </select><br/>
+
+    Subject: <input type="text" th:field="*{subject}"/><br/>
+    Date: <input type="date" th:field="*{date}"/><br/>
+    Present: <input type="checkbox" th:field="*{present}"/><br/>
+
+    <button type="submit">Save Attendance</button>
+</form>
+
+</body>
+</html>

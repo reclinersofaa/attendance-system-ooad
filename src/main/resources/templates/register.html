@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Register</h2>
+
+<p th:if="${error}" th:text="${error}" style="color: red;"></p>
+
+<form th:action="@{/register}" th:object="${registerRequest}" method="post">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+    Name: <input type="text" th:field="*{name}" required/><br/>
+    Username: <input type="text" th:field="*{username}" required/><br/>
+    Email: <input type="email" th:field="*{email}" required/><br/>
+    Password: <input type="password" th:field="*{password}" required/><br/>
+
+    Role:
+    <select th:field="*{role}" required>
+        <option value="">Select role</option>
+        <option th:each="r : ${roles}" th:value="${r}" th:text="${r}"></option>
+    </select><br/>
+
+    Student details:<br/>
+    Roll No: <input type="text" th:field="*{rollNo}"/><br/>
+    Current Sem: <input type="number" th:field="*{currentSem}"/><br/>
+
+    Faculty details:<br/>
+    Employee ID: <input type="text" th:field="*{employeeId}"/><br/>
+    Department: <input type="text" th:field="*{department}"/><br/>
+
+    Admin details:<br/>
+    Admin ID: <input type="text" th:field="*{adminId}"/><br/>
+
+    <button type="submit">Register</button>
+</form>
+
+<p><a href="/login">Back to login</a></p>
+
+</body>
+</html>
