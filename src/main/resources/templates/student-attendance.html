@@ -1,36 +1,57 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>AttendanceFlow | Attendance History</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}" href="/favicon.svg"/>
+    <link rel="stylesheet" th:href="@{/css/app.css}" href="/css/app.css"/>
+    <script defer th:src="@{/js/app.js}" src="/js/app.js"></script>
+</head>
 <body>
+<main class="page-shell">
+    <section class="card fade-in">
+        <div class="row space-between">
+            <div>
+                <h2 style="margin: 0;">Your Attendance History</h2>
+                <p class="small-note" style="margin: 0.35rem 0 0;">Review overall and subject-wise attendance.</p>
+            </div>
+            <a class="btn btn-muted" th:href="@{/student/home}" href="/student/home">Student Home</a>
+        </div>
+        <div class="metrics" style="margin-top: 1rem;">
+            <article class="metric">
+                <p>Total Marked</p>
+                <p class="value" th:text="${totalMarked}"></p>
+            </article>
+            <article class="metric">
+                <p>Present</p>
+                <p class="value" th:text="${presentCount}"></p>
+            </article>
+            <article class="metric">
+                <p>Attendance %</p>
+                <p class="value" th:text="${#numbers.formatDecimal(percentage, 1, 2)}"></p>
+            </article>
+        </div>
+    </section>
 
-<h2>Your Attendance History</h2>
-<p><a href="/student/home">Back to Student Home</a></p>
-
-<table border="1">
-    <tr>
-        <th>Total Marked</th>
-        <th>Present</th>
-        <th>Attendance %</th>
-    </tr>
-    <tr>
-        <td th:text="${totalMarked}"></td>
-        <td th:text="${presentCount}"></td>
-        <td th:text="${#numbers.formatDecimal(percentage, 1, 2)}"></td>
-    </tr>
-</table>
-
-<h3>Record Details</h3>
-<table border="1">
-    <tr>
-        <th>Date</th>
-        <th>Subject</th>
-        <th>Present</th>
-    </tr>
-    <tr th:each="a : ${history}">
-        <td th:text="${a.date}"></td>
-        <td th:text="${a.subject}"></td>
-        <td th:text="${a.present}"></td>
-    </tr>
-</table>
+    <section class="card fade-in">
+        <h3 style="margin-top: 0;">Record Details</h3>
+        <table class="data-table">
+            <tr>
+                <th>Date</th>
+                <th>Subject</th>
+                <th>Present</th>
+            </tr>
+            <tr th:each="a : ${history}">
+                <td th:text="${a.date}"></td>
+                <td th:text="${a.subject}"></td>
+                <td>
+                    <span class="status" th:classappend="${a.present} ? 'approved' : 'rejected'" th:text="${a.present}"></span>
+                </td>
+            </tr>
+        </table>
+    </section>
+</main>
 
 </body>
 </html>

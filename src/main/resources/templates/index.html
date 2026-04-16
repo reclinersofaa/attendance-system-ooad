@@ -2,17 +2,61 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8"/>
-    <title>Attendance System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>AttendanceFlow | Home</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}" href="/favicon.svg"/>
+    <link rel="stylesheet" th:href="@{/css/app.css}" href="/css/app.css"/>
+    <script defer th:src="@{/js/app.js}" src="/js/app.js"></script>
 </head>
 <body>
-<h1>Student Attendance &amp; Leave Management</h1>
-<ul>
-    <li><a href="/login">Login</a></li>
-    <li><a href="/register">Register</a></li>
-</ul>
-<p th:if="${devProfile}">
-    <small>H2 console: <a href="/h2-console">/h2-console</a> - JDBC URL <code>jdbc:h2:mem:attendance_db</code>, user <code>sa</code>, password empty.</small>
-</p>
+<main class="page-shell">
+    <nav class="app-topbar fade-in">
+        <div class="brand">
+            <div class="brand-mark">A</div>
+            <span>AttendanceFlow</span>
+        </div>
+        <span class="pill">Education Operations Platform</span>
+    </nav>
+
+    <section class="card hero fade-in">
+        <span class="pill">Student • Faculty • Admin</span>
+        <h1>Student Attendance &amp; Leave Management</h1>
+        <p>
+            Manage attendance records, leave requests, approvals, and reports in one smooth workflow for students,
+            faculty, and administrators.
+        </p>
+        <div class="row" style="margin-top: 1rem;">
+            <a class="btn" th:href="@{/login}" href="/login">Login</a>
+            <a class="btn btn-muted" th:href="@{/register}" href="/register">Register</a>
+        </div>
+    </section>
+
+    <section class="card fade-in">
+        <h2 style="margin-top: 0;">Core Modules</h2>
+        <div class="quick-links">
+            <article class="quick-link">
+                <div class="icon">🎓</div>
+                <h3>Students</h3>
+                <p>View attendance, apply for leave, and track approvals.</p>
+            </article>
+            <article class="quick-link">
+                <div class="icon">👩‍🏫</div>
+                <h3>Faculty</h3>
+                <p>Mark attendance quickly and process leave requests with transparency.</p>
+            </article>
+            <article class="quick-link">
+                <div class="icon">📊</div>
+                <h3>Administrators</h3>
+                <p>Manage user accounts and monitor institute-wide attendance reports.</p>
+            </article>
+        </div>
+        <p class="small-note" th:if="${devProfile}" style="margin-top: 1rem;">
+            H2 console:
+            <a th:href="@{/h2-console}" href="/h2-console">/h2-console</a>
+            - JDBC URL <code>jdbc:h2:mem:attendance_db</code>, user <code>sa</code>, password empty.
+        </p>
+    </section>
+</main>
 </body>
 </html>
 

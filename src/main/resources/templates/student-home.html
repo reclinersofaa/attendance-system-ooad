@@ -1,18 +1,54 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>AttendanceFlow | Student Dashboard</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}" href="/favicon.svg"/>
+    <link rel="stylesheet" th:href="@{/css/app.css}" href="/css/app.css"/>
+    <script defer th:src="@{/js/app.js}" src="/js/app.js"></script>
+</head>
 <body>
+<main class="page-shell">
+    <nav class="app-topbar fade-in">
+        <div class="brand">
+            <div class="brand-mark">A</div>
+            <span>AttendanceFlow</span>
+        </div>
+        <span class="pill">Student Workspace</span>
+    </nav>
 
-<h2>Student Dashboard</h2>
-<ul>
-    <li><a href="/student/leave">Apply Leave and Track Status</a></li>
-    <li><a href="/student/notifications">View Notifications</a></li>
-    <li><a href="/student/attendance">View Attendance History</a></li>
-</ul>
-
-<form th:action="@{/logout}" method="post">
-    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
-    <button type="submit">Logout</button>
-</form>
+    <section class="card hero fade-in">
+        <span class="pill">Overview</span>
+        <div class="row space-between">
+            <div>
+                <h2>Student Dashboard</h2>
+                <p>Track attendance progress, apply for leave, and stay updated with notifications.</p>
+            </div>
+            <form th:action="@{/logout}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button class="btn btn-muted" type="submit">Logout</button>
+            </form>
+        </div>
+        <div class="quick-links">
+            <a class="quick-link" th:href="@{/student/leave}" href="/student/leave">
+                <div class="icon">📝</div>
+                <h3>Apply Leave</h3>
+                <p>Submit leave requests and track approval status.</p>
+            </a>
+            <a class="quick-link" th:href="@{/student/notifications}" href="/student/notifications">
+                <div class="icon">🔔</div>
+                <h3>Notifications</h3>
+                <p>View new updates from faculty decisions.</p>
+            </a>
+            <a class="quick-link" th:href="@{/student/attendance}" href="/student/attendance">
+                <div class="icon">📅</div>
+                <h3>Attendance History</h3>
+                <p>See subject-wise and overall attendance records.</p>
+            </a>
+        </div>
+    </section>
+</main>
 
 </body>
 </html>

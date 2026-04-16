@@ -2,12 +2,21 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8"/>
-    <title>Error</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>AttendanceFlow | Error</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}" href="/favicon.svg"/>
+    <link rel="stylesheet" th:href="@{/css/app.css}" href="/css/app.css"/>
+    <script defer th:src="@{/js/app.js}" src="/js/app.js"></script>
 </head>
 <body>
-<h1 th:text="|${status} ${error}|">Error</h1>
-<p th:text="${message}">Something went wrong.</p>
-<p><strong>Timestamp:</strong> <span th:text="${timestamp}"></span></p>
-<p><strong>Path:</strong> <span th:text="${path}"></span></p>
+<main class="page-shell">
+    <section class="card fade-in">
+        <h1 th:text="|${status} ${error}|">Error</h1>
+        <p class="msg error" th:text="${message}">Something went wrong.</p>
+        <p><strong>Timestamp:</strong> <span th:text="${timestamp}"></span></p>
+        <p><strong>Path:</strong> <span th:text="${path}"></span></p>
+        <a class="btn btn-muted" th:href="@{/}" href="/">Return to Home</a>
+    </section>
+</main>
 </body>
 </html>

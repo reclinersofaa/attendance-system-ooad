@@ -1,8 +1,10 @@
 package com.attendance.system.config;
 
 import java.util.List;
+import java.util.Locale;
 
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.jdbc.core.ConnectionCallback;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
@@ -17,9 +19,18 @@ public class DatabaseMigrationRunner implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
+        if (!isMySqlDatabase()) {
+            return;
+        }
         repairForeignKey("leave_request", "student_id");
         repairForeignKey("attendance", "student_id");
         createNotificationTableIfMissing();
+    }
+
+    private boolean isMySqlDatabase() {
+        String databaseName = jdbcTemplate.execute(
+                (ConnectionCallback<String>) connection -> connection.getMetaData().getDatabaseProductName());
+        return databaseName != null && databaseName.toLowerCase(Locale.ROOT).contains("mysql");
     }
 
     private void repairForeignKey(String tableName, String columnName) {
